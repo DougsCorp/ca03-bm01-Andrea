@@ -1,0 +1,21 @@
+{
+    "ca_id":  "ca03",
+    "bm_id":  "bm01",
+    "operator":  "Andrea",
+    "product":  "CogniClear",
+    "domain":  "uteishub.com",
+    "subdomain":  "oej",
+    "full_url":  "https://oej.uteishub.com",
+    "github_repo":  "DougsCorp/ca03-bm01-Andrea",
+    "ga_measurement_id":  "G-PTY57M66PW",
+    "status":  "deployed",
+    "pages":  [
+                  {
+                      "path":  "/vsl1/",
+                      "template":  "Presell-ps-CogniClear-v1",
+                      "type":  "ps"
+                  }
+              ],
+    "notes":  "Subdominio oej em uteishub.com; Presell v1 espelho tlx em /vsl1/",
+    "last_deployed_at":  "2026-12-10T01:44:09Z"
+}
