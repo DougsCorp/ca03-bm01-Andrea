@@ -4,22 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f5f5f5" />
-    <title>The 15-second Vicks trick that's restoring the sharp brain of 20-year-olds to people over 50.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:wght@400;700&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#1C3D4E" />
+    <title>A short quiz about memory</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PTY57M66PW"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+
       (function () {
         var cfg = {};
         try {
           var q = new URLSearchParams(location.search);
-          if (q.get("debug_mode") === "1" || q.get("debug_mode") === "true") cfg.debug_mode = true;
+          if (q.get("debug_mode") === "1" || q.get("debug_mode") === "true") {
+            cfg.debug_mode = true;
+          }
         } catch (e) {}
         gtag("config", "G-PTY57M66PW", cfg);
       })();
@@ -34,169 +34,342 @@
     </script>
     <style>
       :root {
+        --cream: #f6f3ec;
+        --paper: #fffdfb;
         --ink: #1a1a1a;
         --navy: #1c3d4e;
-        --muted: #5e675f;
+        --teal: #0e4f45;
+        --gold: #f3e4b8;
         --green: #0f8340;
-        --bg: #f5f5f5;
+        --green-deep: #0c6b34;
+        --green-bottom: #0e7c3a;
+        --line: #d5ddd8;
+        --muted: #5e675f;
+        --card-line: #e6dfd4;
+        --shadow: #c4a574;
       }
 
       * { box-sizing: border-box; }
 
+      html, body { margin: 0; padding: 0; }
+
       body {
-        margin: 0;
-        padding: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        background: var(--bg);
-        color: #333;
-      }
-
-      body.is-vsl { overflow: hidden; }
-
-      .page {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 24px 16px 40px;
-      }
-
-      .page[hidden] { display: none !important; }
-
-      .headline {
-        margin: 0 0 18px;
+        min-height: 100dvh;
+        background: var(--cream);
         color: var(--ink);
-        font-family: "Montserrat", sans-serif;
-        font-weight: 700;
-        font-size: clamp(1.55rem, 4.4vw, 2.35rem);
-        line-height: 1.2;
-        letter-spacing: -0.02em;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .phone {
+        width: min(440px, 100%);
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: calc(16px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+        background: var(--paper);
+      }
+
+      .eyebrow {
+        margin: 0;
         text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: var(--muted);
       }
 
-      .hero {
-        margin: 0 0 8px;
-      }
-
-      .live {
-        display: inline-flex;
+      .progress {
+        display: flex;
         align-items: center;
-        gap: 8px;
-        margin: 0 0 10px;
-        padding: 5px 10px 5px 8px;
-        border-radius: 999px;
-        background: linear-gradient(180deg, #e23b3b, #c81f1f);
-        color: #fff;
-        font-family: "Montserrat", sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        line-height: 1;
-        box-shadow: 0 4px 10px rgba(200, 31, 31, 0.28);
+        gap: 12px;
+        margin-top: 14px;
       }
 
-      .live__dot {
-        width: 8px;
-        height: 8px;
+      .timer {
+        width: 58px;
+        height: 58px;
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid var(--green);
         border-radius: 50%;
         background: #fff;
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-        animation: livePulse 1.6s ease-out infinite;
+        line-height: 1;
       }
 
-      .live__watching {
+      .timer strong {
+        font-size: 18px;
+        color: var(--green);
+      }
+
+      .timer span {
+        margin-top: 2px;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .timer.is-zero {
+        border-color: var(--line);
+      }
+
+      .timer.is-zero strong { color: var(--muted); }
+
+      .steps {
+        --fill: 0%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex: 1;
         margin: 0;
-        color: var(--ink);
-        font-family: "Montserrat", sans-serif;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 50%;
+        height: 3px;
+        transform: translateY(-50%);
+        background: linear-gradient(90deg, var(--green) var(--fill), var(--line) var(--fill));
+      }
+
+      .steps li {
+        position: relative;
+        z-index: 1;
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: #fff;
+        color: #8a918c;
         font-size: 13px;
         font-weight: 700;
       }
 
-      .live-row {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-        margin: 0 0 12px;
-        flex-wrap: wrap;
+      .steps li.is-done,
+      .steps li.is-current {
+        border-color: var(--green);
+        background: var(--green);
+        color: #fff;
       }
 
-      .live-row .live { margin: 0; }
-
-      @keyframes livePulse {
-        0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65); }
-        100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+      .steps li.is-current {
+        box-shadow: 0 0 0 4px rgba(15, 131, 64, 0.18);
       }
 
-      .hero__media {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 5px solid #fff;
-        background: #fff;
-        cursor: pointer;
-        line-height: 0;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      }
+      .steps svg { width: 14px; height: 14px; display: block; }
 
-      .hero__media img {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .cta {
-        display: block;
-        width: 90%;
-        max-width: 640px;
-        margin: 20px auto;
-        padding: 15px 12px;
-        border: 0;
-        border-radius: 5px;
-        background: #fce744;
-        color: #000;
-        font-family: "Bebas Neue", Impact, sans-serif;
-        font-size: 24px;
-        letter-spacing: 0.02em;
+      .banner {
+        margin-top: 16px;
+        padding: 14px 14px 12px;
+        border-radius: 14px;
+        background-color: var(--teal);
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 16px 16px;
+        color: #f7f5f0;
         text-align: center;
-        text-decoration: none;
+      }
+
+      .banner p {font-size: 15px; }
+
+      .banner__highlight {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .banner mark {
+        background: var(--gold);
+        color: var(--navy);
+        padding: 0 3px;
+        border-radius: 2px;
+        white-space: nowrap;
+      }
+
+      .banner--final {
+        padding: 32px 22px 28px;
+      }
+
+      .stamp {
+        display: inline-block;
+        margin: 22px auto 28px;
+        padding: 7px 16px 6px;
+        border: 3px solid var(--gold);
+        outline: 1px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 3px;
+        color: var(--gold);
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        text-transform: uppercase;
+        transform: rotate(-7deg);
+      }
+
+      .banner__final {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      body.is-scoring .banner,
+      body.is-scoring .trust { display: none; }
+
+      .scoring {
+        margin-top: 54px;
+        text-align: center;
+      }
+
+      .scoring__title {
+        margin: 0 0 18px;
+        color: var(--green);
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        line-height: 1.25;
+        text-transform: uppercase;
+      }
+
+      .scoring__track {
+        height: 7px;
+        max-width: 260px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e4ece6;
+      }
+
+      .scoring__bar {
+        width: 0;
+        height: 100%;
+        border-radius: 99px;
+        background: var(--green);
+        animation: scoringFill 2s linear forwards;
+      }
+
+      @keyframes scoringFill {
+        to { width: 100%; }
+      }
+
+      .q-block { margin-top: 22px; }
+
+      .question {
+        margin: 0 0 16px;
+        font-size: 22px;
+        line-height: 1.28;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        text-align: center;
+        outline: none;
+      }
+
+      .question__ask {
+        display: block;
+        margin-top: 14px;
+        padding: 12px 14px 11px;
+        border-radius: 12px;
+        background: var(--gold);
+        color: var(--navy);
+        font-size: 0.9em;
+        font-weight: 800;
+        line-height: 1.35;
+        letter-spacing: 0;
+      }
+
+      .ready {
+        margin: 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .answer {
+        width: 100%;
+        min-height: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 14px;
+        border: 2px solid var(--card-line);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 0 var(--green-deep);
+        color: var(--ink);
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-align: center;
         cursor: pointer;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
         touch-action: manipulation;
       }
 
-      .cta:focus-visible {
-        outline: 3px solid var(--navy);
-        outline-offset: 3px;
+      .answer:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 2px;
       }
 
-      .copy p {
-        margin: 0 0 16px;
-        padding: 0 6px;
-        font-size: 18px;
-        line-height: 1.6;
-        color: #333;
-        text-align: left;
+      .answer:active,
+      .answer.is-pressed {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--green-deep);
       }
 
-      .copy strong { font-weight: 700; }
+      .answer:disabled { cursor: default; }
 
-      .footer {
-        margin-top: 28px;
+      .answer--primary {
+        border-color: #085228;
+        background: linear-gradient(180deg, var(--green), var(--green-bottom));
+        box-shadow: 0 4px 0 #085228;
+        color: #fff;
+      }
+
+      .answer--primary:active,
+      .answer--primary.is-pressed {
+        box-shadow: 0 2px 0 #085228;
+      }
+
+      .answer__note {
+        margin-top: 4px;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .trust {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: 13px;
         text-align: center;
       }
 
-      .footer__copy {
-        margin: 0 0 10px;
-        color: #333;
-        font-size: 15px;
-      }
-
-      .footer__legal {
-        margin: 0;
-        color: #b5b5b5;
-        font-size: 12px;
-        line-height: 1.45;
-      }
+      .trust svg { width: 14px; height: 14px; flex: none; }
 
       .sr-only {
         position: absolute;
@@ -248,14 +421,6 @@
         border-radius: 20px;
         background: #fff;
         box-shadow: 0 18px 50px rgba(28, 61, 78, 0.28);
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-      }
-
-      .modal__panel::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-        display: none;
       }
 
       .modal__alert {
@@ -275,7 +440,6 @@
       .modal__title {
         margin: 0;
         color: #111;
-        font-family: "Montserrat", sans-serif;
         font-size: clamp(18px, 4.6vw, 24px);
         line-height: 1.25;
         font-weight: 800;
@@ -284,10 +448,18 @@
         outline: none;
       }
 
+      .modal__views {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+      }
+
       .modal__stage {
         display: flex;
         justify-content: center;
-        margin-top: 8px;
+        margin-top: 12px;
       }
 
       .modal__player {
@@ -359,7 +531,7 @@
         box-shadow: 0 0 0 0 rgba(217, 38, 38, 0.6);
       }
 
-      .offer.is-shown .stock__dot { animation: livePulse 1.6s ease-out infinite; }
+      .offer.is-shown .stock__dot { animation: dotPulse 1.6s ease-out infinite; }
 
       .packs {
         display: flex;
@@ -386,17 +558,6 @@
       }
 
       .pack__wrap {
-        display: grid;
-        grid-template-areas:
-          "header header"
-          "title info"
-          "img info"
-          "img totals"
-          "footer footer";
-        grid-template-columns: 1fr 1fr;
-        column-gap: 0.5em;
-        align-items: center;
-        padding: 0.5em 0.35em 0.45em;
         border-radius: 16px;
         overflow: hidden;
         background: #fff;
@@ -404,16 +565,20 @@
 
       .pack__badge {
         grid-area: title;
-        background: transparent;
-        color: #c81f1f;
-        padding: 0;
+        padding: 0.25em 0.5em;
+        background: #dcdcdc;
+        color: #111;
         font-size: 0.9em;
         font-weight: 800;
         font-style: italic;
         text-align: center;
+        text-transform: none;
       }
 
-      .pack__media { grid-area: img; text-align: center; }
+      .pack__media {
+        grid-area: img;
+        text-align: center;
+      }
 
       .pack__supply {
         padding: 0;
@@ -439,7 +604,10 @@
         object-fit: contain;
       }
 
-      .pack__info { grid-area: info; text-align: center; }
+      .pack__info {
+        grid-area: info;
+        text-align: center;
+      }
 
       .pack__unit {
         display: flex;
@@ -458,7 +626,10 @@
         font-weight: 900;
       }
 
-      .pack__unit sup { font-size: 0.45em; top: -0.5em; }
+      .pack__unit sup {
+        font-size: 0.45em;
+        top: -0.5em;
+      }
 
       .pack__unit span {
         font-size: 0.65em;
@@ -483,7 +654,9 @@
         color: #c81f1f;
       }
 
-      .pack__savings > div:nth-child(2) { display: none; }
+      .pack__savings > div:nth-child(2) {
+        display: none;
+      }
 
       .pack__savings > div > span {
         display: inline-flex;
@@ -504,7 +677,9 @@
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M21.4 11.6l-9-9A1.5 1.5 0 0 0 11.3 2H4.5A1.5 1.5 0 0 0 3 3.5v6.8c0 .4.16.78.44 1.06l9 9a1.5 1.5 0 0 0 2.12 0l6.84-6.84a1.5 1.5 0 0 0 0-2.12zM7.25 8a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 7.25 8z'/%3E%3C/svg%3E") center / contain no-repeat;
       }
 
-      .pack__buy { grid-area: footer; }
+      .pack__buy {
+        grid-area: footer;
+      }
 
       .pack__cta {
         margin: 0 0.25em;
@@ -549,9 +724,38 @@
         text-decoration-thickness: 2px;
       }
 
-      .pack__total b { font-weight: 900; }
-      .pack__ship { font-weight: 800; }
-      .pack__ship span { color: #dc3545; }
+      .pack__total b {
+        font-weight: 900;
+      }
+
+      .pack__ship {
+        font-weight: 800;
+      }
+
+      .pack__ship span {
+        color: #dc3545;
+      }
+
+      /* Mobile: mesmo grid da referência alpherc */
+      .pack__wrap {
+        display: grid;
+        grid-template-areas:
+          "header header"
+          "title info"
+          "img info"
+          "img totals"
+          "footer footer";
+        grid-template-columns: 1fr 1fr;
+        column-gap: 0.5em;
+        align-items: center;
+        padding: 0.5em 0.35em 0.45em;
+      }
+
+      .pack__badge {
+        background: transparent;
+        color: #c81f1f;
+        padding: 0;
+      }
 
       .pack--featured {
         border: 4px solid #fff;
@@ -567,7 +771,8 @@
           "img info"
           "img totals"
           "footer footer";
-        background: radial-gradient(circle at 50% 18%, #1b6b5a 0%, #0e4f45 42%, #062820 100%);
+        background:
+          radial-gradient(circle at 50% 18%, #1b6b5a 0%, #0e4f45 42%, #062820 100%);
       }
 
       .pack--featured .pack__badge {
@@ -582,7 +787,9 @@
 
       .pack--featured .pack__supply,
       .pack--featured .pack__unit,
-      .pack--featured .pack__totals { color: #fff; }
+      .pack--featured .pack__totals {
+        color: #fff;
+      }
 
       .pack--featured .pack__savings > div {
         color: #fff;
@@ -604,15 +811,68 @@
         text-shadow: none;
       }
 
-      .pack--featured .pack__cta span { color: #1a1a1a; }
+      .pack--featured .pack__cta span {
+        color: #1a1a1a;
+      }
+
       .pack--featured .pack__ship,
-      .pack--featured .pack__ship span { color: #f3d36a; }
-      .pack--featured .pack__total s { text-decoration-color: #ffb4b4; }
+      .pack--featured .pack__ship span {
+        color: #f3d36a;
+      }
+
+      .pack--featured .pack__total s {
+        text-decoration-color: #ffb4b4;
+      }
+
+      @keyframes dotPulse {
+        0% { box-shadow: 0 0 0 0 rgba(217, 38, 38, 0.55); }
+        100% { box-shadow: 0 0 0 8px rgba(217, 38, 38, 0); }
+      }
+
+      body.is-vsl { overflow: hidden; }
 
       @media (min-width: 760px) {
-        .page { padding: 36px 24px 56px; }
+        body {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 28px 16px;
+        }
+
+        body.is-vsl { display: block; padding: 0; }
+
+        .phone {
+          width: min(720px, 100%);
+          min-height: 0;
+          padding: 32px 32px 36px;
+          border: 8px solid var(--navy);
+          border-radius: 32px;
+          box-shadow: 10px 12px 0 var(--shadow);
+        }
+
+        .eyebrow { font-size: 15px; }
+        .timer { width: 84px; height: 84px; }
+        .timer strong { font-size: 30px; }
+        .timer span { font-size: 13px; }
+        .steps li { width: 42px; height: 42px; font-size: 18px; }
+        .steps::before { left: 21px; right: 21px; }
+        .steps svg { width: 22px; height: 22px; }
+        .banner p { font-size: 20px; }
+        .banner__highlight { font-size: 23px; }
+        .banner--final { padding: 44px 32px 36px; }
+        .stamp { font-size: 40px; padding: 10px 22px 8px; }
+        .scoring { margin-top: 72px; }
+        .scoring__title { font-size: 28px; }
+        .scoring__track { max-width: 420px; height: 8px; }
+        .banner__final { font-size: 22px; }
+        .question { font-size: 36px; }
+        .answer { min-height: 80px; font-size: 22px; }
+        .answer__note { font-size: 17px; }
+        .trust { font-size: 17px; }
+        .ready { font-size: 20px; }
         .modal__alert { font-size: 16px; }
         .modal__title { font-size: 34px; }
+        .modal__views { font-size: 18px; }
         .modal__panel { width: min(1080px, calc(100vw - 48px)); padding: 28px 28px 24px; }
         .modal__player { width: min(1000px, 100%); min-height: 0; }
         .offer__title { font-size: 32px; }
@@ -648,7 +908,9 @@
         .pack__media,
         .pack__info,
         .pack__buy,
-        .pack__totals { grid-area: auto; }
+        .pack__totals {
+          grid-area: auto;
+        }
 
         .pack__supply {
           padding: 0.85em 0.5em 0.35em;
@@ -656,7 +918,9 @@
         }
 
         .pack__supply b { font-size: 1.75em; }
+
         .pack__media img { max-height: 180px; }
+
         .pack__unit b { font-size: 4em; letter-spacing: -0.04em; }
         .pack__unit span { font-size: 0.85em; }
 
@@ -668,8 +932,16 @@
         }
 
         .pack__savings > div { padding: 0.5em; }
-        .pack__cta { margin: 0.5em 0.45em; font-size: 1.25em; }
-        .pack__totals { font-size: 0.9em; padding-bottom: 0.75em; }
+
+        .pack__cta {
+          margin: 0.5em 0.45em;
+          font-size: 1.25em;
+        }
+
+        .pack__totals {
+          font-size: 0.9em;
+          padding-bottom: 0.75em;
+        }
 
         .pack--featured .pack__wrap {
           display: block;
@@ -682,44 +954,68 @@
           font-size: 1.15em;
         }
 
-        .pack--featured .pack__savings > div:nth-child(2) { display: block; }
+        .pack--featured .pack__savings > div:nth-child(2) {
+          display: block;
+        }
+      }
+
+      @media (max-width: 759px) {
+        .phone { box-shadow: inset 0 0 0 4px var(--navy); }
+
+        .modal__panel {
+          width: 100%;
+          border-radius: 18px;
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+
+        .offer__title { font-size: 17px; line-height: 1.35; }
+        .stock { font-size: 15px; margin-bottom: 12px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .live__dot,
-        .offer.is-shown .stock__dot { animation: none; }
+        .answer:active,
+        .answer.is-pressed,
+        .offer.is-shown .stock__dot,
+        .scoring__bar {
+          animation: none;
+        }
+
+        .scoring__bar { width: 100%; }
       }
     </style>
   </head>
   <body>
-    <main class="page" id="presell">
-      <h1 class="headline">The 15-second Vicks trick that's restoring the sharp brain of 20-year-olds to people over 50.</h1>
+    <main class="phone" id="quiz">
+      <p class="eyebrow">A SHORT QUIZ</p>
 
-      <section class="hero">
-        <div class="live" aria-label="Live">
-          <span class="live__dot" aria-hidden="true"></span>
-          LIVE
+      <div class="progress">
+        <div class="timer" id="timer">
+          <strong id="timer-num">17</strong>
+          <span>SEC</span>
         </div>
-        <button class="hero__media js-open-vsl" type="button" data-cta="image" aria-label="Watch the video now">
-          <img src="img/hero.webp" alt="Watch the presentation" width="1024" height="576" decoding="async" />
-        </button>
-      </section>
-
-      <button class="cta js-open-vsl" type="button" data-cta="cta_top">CLICK HERE TO WATCH NOW</button>
-
-      <div class="copy">
-        <p>Do you or someone you care about occasionally experience mental fog, or find yourself forgetting simple things, such as names or places that were once familiar? Experts in cognitive research have recently unveiled a new approach to cognitive well-being. This groundbreaking discovery gently nourishes the brain, promoting greater mental clarity and focus. It offers a powerful new perspective on maintaining mental agility even well past the age of 50, and is so effective that even young people are using it to help them pass the Bar Exam.</p>
-        <p>The secret behind this innovation lies in a simple formula that anyone can use, requiring just 15 seconds a day. It incorporates natural ingredients, items that every American likely already has in their own kitchen.</p>
-        <p>This short video presentation walks you through the exact steps to follow to ensure the formula works effectively for anyone. Please note: follow the instructions in the video precisely, and use this method only if you are experiencing clear signs of mental decline; otherwise, your brain could become overwhelmed by an excess of stored memories.</p>
-        <p>Click "Watch Now" to discover how this simple daily routine can significantly enhance your cognitive capacity and boost your self-confidence.</p>
+        <ol class="steps" id="steps"></ol>
       </div>
 
-      <button class="cta js-open-vsl" type="button" data-cta="cta_bottom">CLICK HERE TO WATCH NOW</button>
+      <div class="banner" id="banner">
+        <p>Are names and stories <mark>slipping from your mind</mark>?</p>
+        <p class="banner__highlight">A short free video shows what's bringing a <mark>sharp mind</mark> back after 50.</p>
+        <p>Tap an answer below to see if this method can help you.</p>
+      </div>
 
-      <footer class="footer">
-        <p class="footer__copy">2026 © All Rights Reserved.</p>
-        <p class="footer__legal">The statements on this website have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. The information provided is for informational purposes only and is not a substitute for professional medical advice. Individual results may vary.</p>
-      </footer>
+      <div class="q-block" id="q-block" aria-live="polite">
+        <p class="sr-only" id="q-count"></p>
+        <h1 class="question" id="q-title" tabindex="-1"></h1>
+        <div class="answers" id="answers"></div>
+      </div>
+
+      <p class="trust">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"></path>
+        </svg>
+        We don't ask for your email or your phone number.
+      </p>
     </main>
 
     <div class="modal" id="modal" hidden>
@@ -727,13 +1023,7 @@
       <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="vsl-title">
         <p class="modal__alert">This video can only be watched <strong>1</strong> time per user.</p>
         <h2 class="modal__title" id="vsl-title" tabindex="-1">The 15-second Vicks trick that's restoring the sharp brain of 20-year-olds to people over 50.</h2>
-        <div class="live-row">
-          <div class="live" aria-label="Live">
-            <span class="live__dot" aria-hidden="true"></span>
-            LIVE
-          </div>
-          <p class="live__watching"><span id="watching-count">3,128</span> watching now</p>
-        </div>
+        <p class="modal__views">89,803 views</p>
         <div class="modal__stage">
           <div class="modal__player" id="player-slot">
             <p class="modal__loading" id="player-loading">The video is loading.</p>
@@ -741,148 +1031,426 @@
         </div>
         <div class="offer esconder" id="offer" data-reveal-scroll="end">
           <div class="offer__reveal">
-            <h3 class="offer__title">
-              Congratulations!
-              <span>Select your discount package</span>
-            </h3>
-            <p class="sr-only" role="status" data-offer-notice="Your order option is now available below the video."></p>
-            <p class="stock">
-              <span class="stock__dot" aria-hidden="true"></span>
-              Only
-              <strong
-                data-stock="88"
-                data-stock-floor="6"
-                data-stock-profile="steady"
-                data-stock-key="presell_v1_offers_left"
-                >88</strong
-              >
-              spots left!
-            </p>
-            <div class="packs" role="list">
-              <a
-                class="pack pack--featured buylink smartplayer-scroll-event"
-                role="listitem"
-                href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODE5Nzg4MiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8197882"
-                data-pack="3"
-                aria-label="3 Bottles for $99 total"
-              >
-                <div class="pack__wrap">
-                  <div class="pack__badge">BEST VALUE!</div>
-                  <div class="pack__media">
-                    <div class="pack__supply"><b>3 BOTTLES</b>90 DAYS SUPPLY</div>
-                    <img src="img/img_KtConYiWzLf.webp" alt="3 CogniClear bottles" width="180" height="150" loading="lazy" />
-                  </div>
-                  <div class="pack__info">
-                    <div class="pack__unit"><b><sup>$</sup>33</b><span>PER<br />BOTTLE</span></div>
-                    <div class="pack__savings">
-                      <div><span>YOU SAVE $348!</span></div>
-                      <div><span>78% OFF</span></div>
-                      <div><span>90 DAYS GUARANTEE</span></div>
-                    </div>
-                  </div>
-                  <div class="pack__buy"><div class="pack__cta"><span>BUY NOW</span></div></div>
-                  <div class="pack__totals">
-                    <div class="pack__total">Total: <s>$447</s> <b>$99</b></div>
-                    <div class="pack__ship">+ <span>FREE</span> SHIPPING</div>
+          <h3 class="offer__title">
+            Congratulations!
+            <span>Select your discount package</span>
+          </h3>
+          <p class="sr-only" role="status" data-offer-notice="Your order option is now available below the video."></p>
+          <p class="stock">
+            <span class="stock__dot" aria-hidden="true"></span>
+            Only
+            <strong
+              data-stock="88"
+              data-stock-floor="6"
+              data-stock-profile="steady"
+              data-stock-key="memoflw_offers_left_v1"
+              >88</strong
+            >
+            spots left!
+          </p>
+          <div class="packs" role="list">
+            <a
+              class="pack pack--featured buylink smartplayer-scroll-event"
+              role="listitem"
+              href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODE5Nzg4MiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8197882"
+              data-pack="3"
+              aria-label="3 Bottles for $99 total"
+            >
+              <div class="pack__wrap">
+                <div class="pack__badge">BEST VALUE!</div>
+                <div class="pack__media">
+                  <div class="pack__supply"><b>3 BOTTLES</b>90 DAYS SUPPLY</div>
+                  <img src="img/img_KtConYiWzLf.webp" alt="3 CogniClear bottles" width="180" height="150" loading="lazy">
+                </div>
+                <div class="pack__info">
+                  <div class="pack__unit"><b><sup>$</sup>33</b><span>PER<br>BOTTLE</span></div>
+                  <div class="pack__savings">
+                    <div><span>YOU SAVE $348!</span></div>
+                    <div><span>78% OFF</span></div>
+                    <div><span>90 DAYS GUARANTEE</span></div>
                   </div>
                 </div>
-              </a>
+                <div class="pack__buy">
+                  <div class="pack__cta"><span>BUY NOW</span></div>
+                </div>
+                <div class="pack__totals">
+                  <div class="pack__total">Total: <s>$447</s> <b>$99</b></div>
+                  <div class="pack__ship">+ <span>FREE</span> SHIPPING</div>
+                </div>
+              </div>
+            </a>
 
-              <a
-                class="pack buylink"
-                role="listitem"
-                href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODE5Nzg4MiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8197882"
-                data-pack="2"
-                aria-label="2 Bottles for $89 total"
-              >
-                <div class="pack__wrap">
-                  <div class="pack__badge">Most Popular</div>
-                  <div class="pack__media">
-                    <div class="pack__supply"><b>2 BOTTLES</b>60 DAYS SUPPLY</div>
-                    <img src="img/img_5nGjFmhZFvh.webp" alt="2 CogniClear bottles" width="180" height="150" loading="lazy" />
-                  </div>
-                  <div class="pack__info">
-                    <div class="pack__unit"><b><sup>$</sup>44</b><span>PER<br />BOTTLE</span></div>
-                    <div class="pack__savings">
-                      <div><span>YOU SAVE $209!</span></div>
-                      <div><span>70% OFF</span></div>
-                      <div><span>90 DAYS GUARANTEE</span></div>
-                    </div>
-                  </div>
-                  <div class="pack__buy"><div class="pack__cta"><span>BUY NOW</span></div></div>
-                  <div class="pack__totals">
-                    <div class="pack__total">Total: <s>$298</s> <b>$89</b></div>
-                    <div class="pack__ship">+ <span>FREE</span> SHIPPING</div>
+            <a
+              class="pack buylink"
+              role="listitem"
+              href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODE5Nzg4MiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8197882"
+              data-pack="2"
+              aria-label="2 Bottles for $89 total"
+            >
+              <div class="pack__wrap">
+                <div class="pack__badge">Most Popular</div>
+                <div class="pack__media">
+                  <div class="pack__supply"><b>2 BOTTLES</b>60 DAYS SUPPLY</div>
+                  <img src="img/img_5nGjFmhZFvh.webp" alt="2 CogniClear bottles" width="180" height="150" loading="lazy">
+                </div>
+                <div class="pack__info">
+                  <div class="pack__unit"><b><sup>$</sup>44</b><span>PER<br>BOTTLE</span></div>
+                  <div class="pack__savings">
+                    <div><span>YOU SAVE $209!</span></div>
+                    <div><span>70% OFF</span></div>
+                    <div><span>90 DAYS GUARANTEE</span></div>
                   </div>
                 </div>
-              </a>
+                <div class="pack__buy">
+                  <div class="pack__cta"><span>BUY NOW</span></div>
+                </div>
+                <div class="pack__totals">
+                  <div class="pack__total">Total: <s>$298</s> <b>$89</b></div>
+                  <div class="pack__ship">+ <span>FREE</span> SHIPPING</div>
+                </div>
+              </div>
+            </a>
 
-              <a
-                class="pack buylink"
-                role="listitem"
-                href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODE5Nzg4MiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8197882"
-                data-pack="1"
-                aria-label="1 Bottle for $79 total"
-              >
-                <div class="pack__wrap">
-                  <div class="pack__badge">Basic</div>
-                  <div class="pack__media">
-                    <div class="pack__supply"><b>1 BOTTLE</b>30 DAYS SUPPLY</div>
-                    <img src="img/img_80DKN2hOUU3.webp" alt="1 CogniClear bottle" width="180" height="150" loading="lazy" />
-                  </div>
-                  <div class="pack__info">
-                    <div class="pack__unit"><b><sup>$</sup>79</b><span>PER<br />BOTTLE</span></div>
-                    <div class="pack__savings">
-                      <div><span>YOU SAVE $70!</span></div>
-                      <div><span>47% OFF</span></div>
-                      <div><span>90 DAYS GUARANTEE</span></div>
-                    </div>
-                  </div>
-                  <div class="pack__buy"><div class="pack__cta"><span>BUY NOW</span></div></div>
-                  <div class="pack__totals">
-                    <div class="pack__total">Total: <s>$149</s> <b>$79</b></div>
-                    <div class="pack__ship">+ <span>FREE</span> SHIPPING</div>
+            <a
+              class="pack buylink"
+              role="listitem"
+              href="https://order.wealthpay.io/ms12lacy18e1?hid=b2lkPW9mZl8zNTIyNjA0JmFpZD1hZmZfODE5Nzg4MiZ1aWQ9YmxfNjQyMTY0MQ%3D%3D&amp;affid=aff_8197882"
+              data-pack="1"
+              aria-label="1 Bottle for $79 total"
+            >
+              <div class="pack__wrap">
+                <div class="pack__badge">Basic</div>
+                <div class="pack__media">
+                  <div class="pack__supply"><b>1 BOTTLE</b>30 DAYS SUPPLY</div>
+                  <img src="img/img_80DKN2hOUU3.webp" alt="1 CogniClear bottle" width="180" height="150" loading="lazy">
+                </div>
+                <div class="pack__info">
+                  <div class="pack__unit"><b><sup>$</sup>79</b><span>PER<br>BOTTLE</span></div>
+                  <div class="pack__savings">
+                    <div><span>YOU SAVE $70!</span></div>
+                    <div><span>47% OFF</span></div>
+                    <div><span>90 DAYS GUARANTEE</span></div>
                   </div>
                 </div>
-              </a>
-            </div>
+                <div class="pack__buy">
+                  <div class="pack__cta"><span>BUY NOW</span></div>
+                </div>
+                <div class="pack__totals">
+                  <div class="pack__total">Total: <s>$149</s> <b>$79</b></div>
+                  <div class="pack__ship">+ <span>FREE</span> SHIPPING</div>
+                </div>
+              </div>
+            </a>
+          </div>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- Executed only when the VSL modal opens. Not a script the browser runs on load. -->
+
     <script>
       (function () {
         "use strict";
 
-        var STORAGE_VSL = "cogniclearPresellV1_vsl";
-        var STORAGE_WATCH = "cogniclearPresellV1_watching";
-        var PRESELL_ID = "cogniclear_presell_v1";
-        var PRESELL_VERSION = "v1";
+        var KEY = "cogniclearQuizV2";
+        var QUIZ_ID = "cogniclear_quiz_v2";
+        var QUIZ_VERSION = "v2";
         var PLAYER_SRC = "https://scripts.converteai.net/1320eaf7-bb98-48e6-a7f9-410474dd1425/ab-test/6ae5035b135e42c5e6d3c2d8/player.js";
         var PLAYER_ID = "ab-6ae5035b135e42c5e6d3c2d8";
+        var TRACK_SRC = "https://cdn.nlabs.cloud/assets/main/js/affiliate-trackcontrol.min.js";
         var PIXEL_ID = "6ae67e52082223bd7e4a1b64";
         var PIXEL_SRC = "https://cdn.utmify.com.br/scripts/pixel/pixel.js";
-
-        var presell = document.getElementById("presell");
-        var modal = document.getElementById("modal");
-        var offer = document.getElementById("offer");
-        var watchingEl = document.getElementById("watching-count");
-
-        var vslStarted = false;
-        var pitchBound = false;
-        var offerWatching = false;
-        var watchTimer = null;
-        var utmifyPixelInjected = false;
+        var TOTAL = 5;
+        var QUESTION_IDS = ["q1_who", "q2_age", "q3_goal", "q4_want_back", "q5_watch_commit"];
 
         function trackGa(name, params) {
           try {
             if (typeof gtag !== "function") return;
             var payload = params || {};
-            payload.presell_id = PRESELL_ID;
-            payload.presell_version = PRESELL_VERSION;
+            payload.quiz_id = QUIZ_ID;
+            payload.quiz_version = QUIZ_VERSION;
             gtag("event", name, payload);
           } catch (e) {}
+        }
+
+        var AGES = [
+          { value: "under60", label: "Under 60" },
+          { value: "61to70", label: "61 to 70" },
+          { value: "over70", label: "Over 70" }
+        ];
+
+        var QUESTIONS = [
+          {
+            title: "Who's having trouble with memory?",
+            options: [
+              { value: "self", label: "I am." },
+              { value: "other", label: "Someone I take care of, or someone I know." }
+            ]
+          },
+          {
+            self: {
+              title: "How old are you?",
+              options: AGES
+            },
+            other: {
+              title: "How old is the person you have in mind?",
+              options: AGES
+            }
+          },
+          {
+            self: {
+              title: "Six months from now, what do you most want for yourself?",
+              options: [
+                { value: "stories", label: "Telling stories all the way through, without getting lost" },
+                { value: "names", label: "Remembering my grandkids' names" },
+                { value: "routine", label: "Handling my own day-to-day" }
+              ]
+            },
+            other: {
+              title: "Six months from now, what do you most want to see in this person?",
+              options: [
+                { value: "stories", label: "Telling stories all the way through, without getting lost" },
+                { value: "names", label: "Remembering the grandkids' names" },
+                { value: "routine", label: "Handling their own day-to-day" }
+              ]
+            }
+          },
+          {
+            self: {
+              title: "Besides memory, what else do you want back?",
+              options: [
+                { value: "confidence", label: "My confidence" },
+                { value: "talks", label: "The conversations we used to have" },
+                { value: "independence", label: "My independence" },
+                { value: "all", label: "All of it" }
+              ]
+            },
+            other: {
+              title: "Besides memory, what else do you want to see come back?",
+              options: [
+                { value: "confidence", label: "Their confidence" },
+                { value: "talks", label: "The conversations you used to have" },
+                { value: "independence", label: "Their independence" },
+                { value: "all", label: "All of it" }
+              ]
+            }
+          },
+          {
+            self: {
+              title: "A short free video shows something that's bringing the mental sharpness of a 20-year-old back to people over 50.",
+              ask: "This video only lets a limited number of people watch at the same time. Do you plan to watch it all the way through?",
+              options: [
+                { value: "yes", label: "Yes, I'll watch it all the way through.", note: "If the video doesn't load, it's because it was already removed.", primary: true }
+              ]
+            },
+            other: {
+              title: "A short free video shows something that's bringing the mental sharpness of a 20-year-old back for someone over 50.",
+              ask: "This video only lets a limited number of people watch at the same time. Do you plan to watch it all the way through?",
+              options: [
+                { value: "yes", label: "Yes, I'll watch it all the way through.", note: "If the video doesn't load, it's because it was already removed.", primary: true }
+              ]
+            }
+          }
+        ];
+
+        var state = loadState();
+        var locked = false;
+        var firstPaint = true;
+        var vslStarted = false;
+        var pitchBound = false;
+        var offerWatching = false;
+
+        var quiz = document.getElementById("quiz");
+        var stepsEl = document.getElementById("steps");
+        var titleEl = document.getElementById("q-title");
+        var countEl = document.getElementById("q-count");
+        var answersEl = document.getElementById("answers");
+        var modal = document.getElementById("modal");
+        var offer = document.getElementById("offer");
+
+        function loadState() {
+          var fresh = { step: 0, persona: null, vsl: false };
+          try {
+            var raw = sessionStorage.getItem(KEY);
+            if (!raw) return fresh;
+            var data = JSON.parse(raw);
+            if (!data || typeof data.step !== "number") return fresh;
+            data.step = Math.max(0, Math.min(TOTAL - 1, data.step));
+            if (data.step > 0 && data.persona !== "self" && data.persona !== "other") return fresh;
+            if (data.vsl && data.persona !== "self" && data.persona !== "other") return fresh;
+            return {
+              step: data.step,
+              persona: data.persona || null,
+              vsl: !!data.vsl
+            };
+          } catch (e) {
+            return fresh;
+          }
+        }
+
+        function save() {
+          try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        function lockHistory() {
+          if (locked) return;
+          locked = true;
+          history.pushState({ quizLock: 1 }, "", location.href);
+        }
+
+        window.addEventListener("popstate", function () {
+          if (!locked) return;
+          history.pushState({ quizLock: 1 }, "", location.href);
+        });
+
+        var scoring = false;
+        var scoringTimer = null;
+
+        function currentQuestion() {
+          var q = QUESTIONS[state.step];
+          if (state.step === 0) return q;
+          return q[state.persona] || q.self;
+        }
+
+        function paintSteps() {
+          var index = state.vsl || scoring ? TOTAL - 1 : state.step;
+          stepsEl.style.setProperty("--fill", (index / (TOTAL - 1)) * 100 + "%");
+          stepsEl.innerHTML = "";
+          for (var i = 0; i < TOTAL; i++) {
+            var li = document.createElement("li");
+            var done = state.vsl || i < index;
+            var current = !state.vsl && i === index;
+            if (done) li.className = "is-done";
+            if (current) li.className = "is-current";
+            if (i === TOTAL - 1) {
+              li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 5.6 6 .6-4.5 4 1.3 5.9L12 16.8 6.8 19.3 8.1 13.4 3.6 9.4l6-.6L12 3.2z"></path></svg>';
+            } else {
+              li.textContent = String(i + 1);
+            }
+            stepsEl.appendChild(li);
+          }
+        }
+
+        function renderQuestion() {
+          var q = currentQuestion();
+          countEl.textContent = "Question " + (state.step + 1) + " of " + TOTAL + ".";
+          titleEl.textContent = "";
+          titleEl.appendChild(document.createTextNode(q.title));
+          if (q.ask) {
+            var ask = document.createElement("span");
+            ask.className = "question__ask";
+            ask.textContent = q.ask;
+            titleEl.appendChild(ask);
+          }
+          answersEl.innerHTML = "";
+          q.options.forEach(function (opt) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "answer" + (opt.primary ? " answer--primary" : "");
+            var label = document.createElement("span");
+            label.className = "answer__label";
+            label.textContent = opt.label;
+            btn.appendChild(label);
+            if (opt.note) {
+              var note = document.createElement("span");
+              note.className = "answer__note";
+              note.textContent = opt.note;
+              btn.appendChild(note);
+            }
+            btn.addEventListener("click", function () {
+              if (btn.disabled) return;
+              answersEl.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+              btn.classList.add("is-pressed");
+              window.setTimeout(function () { choose(opt.value); }, 160);
+            });
+            answersEl.appendChild(btn);
+          });
+          if (!firstPaint) titleEl.focus();
+          firstPaint = false;
+        }
+
+        function renderDone() {
+          countEl.textContent = "Your video is ready.";
+          titleEl.textContent = "Your video is ready.";
+          answersEl.innerHTML = "";
+          var p = document.createElement("p");
+          p.className = "ready";
+          p.textContent = "It plays on this page. Turn the sound on when you're set.";
+          answersEl.appendChild(p);
+        }
+
+        function paintBanner() {
+          var banner = document.getElementById("banner");
+          var finalStep = !state.vsl && !scoring && state.step === TOTAL - 1;
+          banner.classList.toggle("banner--final", finalStep);
+          if (!finalStep || banner.querySelector(".stamp")) return;
+          var line = state.persona === "other"
+            ? "Your answers show that their memory problems can be solved with this little-known method."
+            : "Your answers show that your memory problems can be solved with this little-known method.";
+          banner.innerHTML = "";
+          var stamp = document.createElement("p");
+          stamp.className = "stamp";
+          stamp.textContent = "Congrats!";
+          var copy = document.createElement("p");
+          copy.className = "banner__final";
+          copy.textContent = line;
+          banner.appendChild(stamp);
+          banner.appendChild(copy);
+        }
+
+        function showScoring() {
+          scoring = true;
+          document.body.classList.add("is-scoring");
+          paintSteps();
+          countEl.textContent = "Reading your answers.";
+          titleEl.hidden = true;
+          answersEl.innerHTML = "";
+          var box = document.createElement("div");
+          box.className = "scoring";
+          box.innerHTML =
+            '<p class="scoring__title">Reading your answers</p>' +
+            '<div class="scoring__track" aria-hidden="true"><div class="scoring__bar"></div></div>';
+          answersEl.appendChild(box);
+          window.clearTimeout(scoringTimer);
+          scoringTimer = window.setTimeout(function () {
+            scoring = false;
+            document.body.classList.remove("is-scoring");
+            titleEl.hidden = false;
+            state.step += 1;
+            save();
+            render();
+          }, 2000);
+        }
+
+        function render() {
+          paintSteps();
+          paintBanner();
+          if (state.vsl) renderDone();
+          else renderQuestion();
+        }
+
+        function choose(value) {
+          if (state.vsl || scoring) return;
+          if (state.step === 0) state.persona = value;
+          trackGa("quiz_answer", {
+            quiz_step: state.step + 1,
+            question_id: QUESTION_IDS[state.step] || ("q" + (state.step + 1)),
+            answer_value: value,
+            persona: state.persona || value
+          });
+          lockHistory();
+          if (state.step >= TOTAL - 1) {
+            openVsl();
+            return;
+          }
+          if (state.step === TOTAL - 2) {
+            showScoring();
+            return;
+          }
+          state.step += 1;
+          save();
+          render();
         }
 
         function lessMotion() {
@@ -892,38 +1460,6 @@
         function testMode() {
           try { return new URLSearchParams(location.search).get("test") === "true"; }
           catch (e) { return false; }
-        }
-
-        function readWatching() {
-          var fallback = 3128;
-          try {
-            var stored = parseInt(localStorage.getItem(STORAGE_WATCH), 10);
-            if (stored >= 3128 && stored <= 500000) return stored;
-          } catch (e) {}
-          return fallback;
-        }
-
-        function writeWatching(n) {
-          try { localStorage.setItem(STORAGE_WATCH, String(n)); } catch (e) {}
-        }
-
-        function formatWatching(n) {
-          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
-
-        function startWatchingCounter() {
-          var n = readWatching();
-          watchingEl.textContent = formatWatching(n);
-          if (watchTimer || lessMotion()) return;
-          function tick() {
-            var bump = 1 + Math.floor(Math.random() * 6);
-            n += bump;
-            writeWatching(n);
-            watchingEl.textContent = formatWatching(n);
-            var delay = 4000 + Math.floor(Math.random() * 9000);
-            watchTimer = window.setTimeout(tick, delay);
-          }
-          watchTimer = window.setTimeout(tick, 3500 + Math.floor(Math.random() * 4000));
         }
 
         function bindPitch() {
@@ -940,8 +1476,7 @@
             var detail = event.detail || {};
             var config = detail.config || {};
             var player = detail.player || document.querySelector("vturb-smartplayer");
-            var playerId = config.id || (player && player.id) || "";
-            playerId = String(playerId).replace(/^vid-/, "");
+            var playerId = String(config.id || (player && player.id) || "").replace(/^vid-/, "");
             var pitchConfig = listPitch[playerId];
             if (!playerId || !pitchConfig || !player || typeof player.displayHiddenElements !== "function") return;
             alreadyInitialized = true;
@@ -967,21 +1502,25 @@
           }
         }
 
-        function injectUtmifyPixel() {
-          if (utmifyPixelInjected) return;
-          utmifyPixelInjected = true;
-          window.pixelId = PIXEL_ID;
+        function loadWithRetry(id, src, attrs) {
           var max = 4;
           function start(attempt) {
-            var current = document.getElementById("utmify-pixel");
+            var current = document.getElementById(id);
             if (current && current.getAttribute("data-ok") === "1") return;
             if (current && current.parentNode) current.parentNode.removeChild(current);
-            window.pixelId = PIXEL_ID;
+            if (id === "utmify-pixel") window.pixelId = PIXEL_ID;
             var script = document.createElement("script");
-            script.id = "utmify-pixel";
+            script.id = id;
             script.async = true;
-            script.src = PIXEL_SRC;
-            script.onload = function () { script.setAttribute("data-ok", "1"); };
+            script.src = src;
+            if (attrs) {
+              Object.keys(attrs).forEach(function (name) {
+                script.setAttribute(name, attrs[name]);
+              });
+            }
+            script.onload = function () {
+              script.setAttribute("data-ok", "1");
+            };
             script.onerror = function () {
               if (attempt >= max) return;
               window.setTimeout(function () { start(attempt + 1); }, 400 * attempt);
@@ -989,6 +1528,20 @@
             (document.head || document.documentElement).appendChild(script);
           }
           start(1);
+        }
+
+        function injectUtmify() {
+          window.pixelId = PIXEL_ID;
+          loadWithRetry("utmify-pixel", PIXEL_SRC);
+        }
+
+        function injectTrack() {
+          if (document.getElementById("trackcontrol-live")) return;
+          var s = document.createElement("script");
+          s.id = "trackcontrol-live";
+          s.src = TRACK_SRC;
+          s.defer = true;
+          document.head.appendChild(s);
         }
 
         function carryParams(anchor) {
@@ -1002,17 +1555,29 @@
           } catch (e) {}
         }
 
+        document.addEventListener("click", function (event) {
+          var anchor = event.target.closest ? event.target.closest("a.buylink") : null;
+          if (!anchor) return;
+          carryParams(anchor);
+          if (anchor.classList.contains("pack")) {
+            trackGa("quiz_checkout_click", {
+              pack: anchor.getAttribute("data-pack") || "",
+              persona: state.persona || ""
+            });
+          }
+        }, true);
+
         function startStock() {
           var counter = offer.querySelector("[data-stock]");
           if (!counter || counter.getAttribute("data-stock-on") === "1") return;
           counter.setAttribute("data-stock-on", "1");
           var start = Number(counter.getAttribute("data-stock")) || 88;
           var floor = Number(counter.getAttribute("data-stock-floor")) || 6;
-          var key = counter.getAttribute("data-stock-key") || "presell_v1_offers_left";
+          var key = counter.getAttribute("data-stock-key") || "memoflw_offers_left_v1";
           var stall = 16;
           var left = start;
           try {
-            var stored = parseInt(localStorage.getItem(key), 10);
+            var stored = parseInt(sessionStorage.getItem(key), 10);
             if (stored >= floor && stored <= start) left = stored;
           } catch (e) {}
           counter.textContent = String(left);
@@ -1027,7 +1592,7 @@
             var step = left > 45 && Math.random() < 0.2 ? 2 : 1;
             if (left > stall && left - step < stall) step = left - stall;
             left = Math.max(floor, left - step);
-            try { localStorage.setItem(key, String(left)); } catch (e) {}
+            try { sessionStorage.setItem(key, String(left)); } catch (e) {}
             counter.textContent = String(left);
             window.setTimeout(tick, delay());
           }
@@ -1072,60 +1637,46 @@
           observer.observe(offer, { attributes: true, attributeFilter: ["style", "class"] });
         }
 
-        function openVsl(ctaSource) {
-          try { localStorage.setItem(STORAGE_VSL, "1"); } catch (e) {}
-          presell.hidden = true;
+        function openVsl() {
+          state.vsl = true;
+          save();
+          render();
           modal.hidden = false;
           document.body.classList.add("is-vsl");
+          quiz.setAttribute("inert", "");
+          quiz.setAttribute("aria-hidden", "true");
           document.title = document.getElementById("vsl-title").textContent;
           document.getElementById("vsl-title").focus();
-          startWatchingCounter();
-
           if (vslStarted) return;
           vslStarted = true;
-          trackGa("presell_vsl_open", {
-            cta_source: ctaSource || "restore"
+          trackGa("quiz_complete", {
+            persona: state.persona || ""
           });
           window._plt = Date.now();
-          injectUtmifyPixel();
+          injectUtmify();
           try {
             bindPitch();
             mountPlayer();
+            injectTrack();
             watchOffer();
             watchPlayerSize();
           } catch (e) {}
           if (testMode()) {
             window.setTimeout(function () {
               if (window.getComputedStyle(offer).display === "none") offer.style.display = "block";
-              offer.classList.remove("esconder");
             }, 8000);
           }
         }
 
-        document.querySelectorAll(".js-open-vsl").forEach(function (el) {
-          el.addEventListener("click", function () {
-            var source = el.getAttribute("data-cta") || "cta";
-            trackGa("presell_cta_click", { cta_source: source });
-            openVsl(source);
+        if (state.step > 0 || state.vsl) lockHistory();
+        if (!state.vsl) {
+          trackGa("quiz_start", {
+            quiz_step: state.step + 1,
+            persona: state.persona || ""
           });
-        });
-
-        document.addEventListener("click", function (event) {
-          var anchor = event.target.closest ? event.target.closest("a.buylink") : null;
-          if (!anchor) return;
-          carryParams(anchor);
-          if (anchor.classList.contains("pack")) {
-            trackGa("presell_checkout_click", {
-              pack: anchor.getAttribute("data-pack") || ""
-            });
-          }
-        }, true);
-
-        trackGa("presell_start", {});
-
-        try {
-          if (localStorage.getItem(STORAGE_VSL) === "1") openVsl("restore");
-        } catch (e) {}
+        }
+        render();
+        if (state.vsl) openVsl();
       })();
     </script>
   </body>

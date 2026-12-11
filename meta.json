@@ -11,11 +11,11 @@
     "status":  "deployed",
     "pages":  [
                   {
-                      "path":  "/vsl1/",
-                      "template":  "Presell-ps-CogniClear-v1",
-                      "type":  "ps"
+                      "type":  "ps",
+                      "template":  "Quiz-ps-CogniClear-v2",
+                      "path":  "/vsl1/"
                   }
               ],
-    "notes":  "Subdominio oej em uteishub.com; Presell v1 espelho tlx em /vsl1/",
-    "last_deployed_at":  "2026-12-10T01:44:09Z"
+    "notes":  "Quiz v2 em /vsl1/; pitch alinhado a Presell; UTMify pixel no modal; GA no load",
+    "last_deployed_at":  "2026-12-11T16:21:13Z"
 }
