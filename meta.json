@@ -12,10 +12,10 @@
     "pages":  [
                   {
                       "type":  "ps",
-                      "template":  "Quiz-ps-CogniClear-v2",
+                      "template":  "Quiz-ps-CogniClear",
                       "path":  "/vsl1/"
                   }
               ],
-    "notes":  "Quiz v2 em /vsl1/; pitch alinhado a Presell; UTMify pixel no modal; GA no load",
-    "last_deployed_at":  "2026-12-11T16:21:13Z"
+    "notes":  "Quiz v1 em /vsl1/; um botao apos o pitch; mesma VSL do quiz atual; GA na abertura do quiz; UTMify so no modal",
+    "last_deployed_at":  "2026-12-12T17:56:00Z"
 }
